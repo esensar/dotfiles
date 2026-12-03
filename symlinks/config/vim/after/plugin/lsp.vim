@@ -2,6 +2,14 @@ if executable('lspmux')
     call lsp_settings#set('rust-analyzer', 'cmd', 'lspmux')
 endif
 
+if executable('hare-lsp')
+    au User lsp_setup call lsp#register_server({
+        \ 'name': 'hare-lsp',
+        \ 'cmd': {server_info->['hare-lsp', '-S']},
+        \ 'allowlist': ['hare'],
+        \ })
+endif
+
 function! s:on_lsp_buffer_enabled() abort
     setlocal omnifunc=lsp#complete
     if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif

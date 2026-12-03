@@ -13,6 +13,7 @@ bindsym $mod+b exec $browser
 
 # toggle task
 bindsym $mod+$alt+t exec timelog toggle
+bindsym $mod+$alt+Shift+t exec timelog rofi
 
 # start menu (program launcher)
 bindsym $mod+space exec $menu

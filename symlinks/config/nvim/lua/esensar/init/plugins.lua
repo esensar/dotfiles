@@ -42,6 +42,12 @@ return require("lazy").setup({
 		config = true,
 	},
 	"nvim-pack/nvim-spectre", -- Find and replace
+	{
+		"nicolasgb/jj.nvim", -- JJ support
+		config = function()
+			require("jj").setup()
+		end,
+	},
 
 	-- Tools
 	"direnv/direnv.vim", -- Integration with Direnv
@@ -230,6 +236,30 @@ return require("lazy").setup({
 	},
 	{ "mfussenegger/nvim-jdtls", ft = "java" }, -- Additional java integrations
 	"scalameta/nvim-metals", -- Scala
+	{
+		"AlexandrosAlexiou/kotlin.nvim",
+		ft = { "kotlin" },
+		dependencies = {
+			"mason.nvim",
+			"mason-lspconfig.nvim",
+			"oil.nvim",
+		},
+		config = function()
+			require("kotlin").setup({
+				-- Optional: Specify root markers for multi-module projects
+				root_markers = {
+					"gradlew",
+					".git",
+					"mvnw",
+					"settings.gradle",
+				},
+				-- Optional: Specify additional JVM arguments for the kotlin-lsp server
+				jvm_args = {
+					"-Xmx4g", -- Increase max heap (useful for large projects)
+				},
+			})
+		end,
+	},
 
 	-- Lua support
 	"nvim-lua/popup.nvim", -- Popup API integration - needed for some plugins

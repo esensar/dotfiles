@@ -2,15 +2,15 @@
 
 [[personal]]
 path = ~/.local/share/khal/calendars/personal
-type = discover
+color = '#0082C9'
 
 [[todo]]
 path = ~/.local/share/khal/calendars/todo
-type = discover
+color = '#F5C211'
 
 [[contact_birthdays]]
 path = ~/.local/share/khal/calendars/contact_birthdays
-type = discover
+color = '#F66151'
 
 [[booked-appointments]]
 path = ~/.local/share/khal/calendars/booked-appointments

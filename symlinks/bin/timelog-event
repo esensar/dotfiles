@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -eou pipefail
+
 CONFIG=""
 QUIET=""
 POS=0
@@ -37,4 +39,4 @@ if [ -n "$ACCOUNT" ]; then
   ACCOUNT="-a $ACCOUNT"
 fi
 
-timelog $QUITE $CONFIG format -e event "$@" >> "$(timelog $QUIET $CONFIG config $ACCOUNT timelogs append-file)"
+timelog $QUIET $CONFIG format -e event "$@" >> "$(timelog $QUIET $CONFIG config $ACCOUNT timelogs append-file)"

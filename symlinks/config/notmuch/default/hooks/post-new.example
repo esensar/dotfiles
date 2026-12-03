@@ -4,8 +4,16 @@
 # immediately archive all messages from "me"
 notmuch tag -new -- tag:new and from:/.*@ensarsarajcic.com/
 
-# folder-based: All Mail sync loses folders, so tag by headers
+notmuch tag +patch +dev   -- tag:new and 'subject:/\[PATCH.*\]/'
+notmuch tag +pr +dev   		-- tag:new and 'subject:/\[PULL[:blank:]REQUEST.*\]/'
+notmuch tag +pr +dev   		-- tag:new and 'subject:/\[.*\].*\(PR #[:digit:]*\)/'
+notmuch tag +issue +dev   -- tag:new and 'subject:/\[.*\].*\(Issue #[:digit:]*\)/'
+notmuch tag +ci +dev   		-- tag:new and 'to:/ci_activity/'
+notmuch tag +ci +dev   		-- tag:new and from:builds@sr.ht
+notmuch tag +pr +dev   		-- tag:new and XForgejoReason:pull
+notmuch tag +issue +dev   -- tag:new and XForgejoReason:issue
 notmuch tag +lists +muted -- tag:new and 'List-Id:/.+/'
+notmuch tag +spam         -- tag:new and folder:Spam
 
-# finally, retag all "new" messages "inbox" and "unread"
-notmuch tag +inbox +unread -new -- tag:new
+# finally, remove the new tag
+notmuch tag -new -- tag:new

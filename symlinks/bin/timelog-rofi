@@ -1,0 +1,64 @@
+#!/bin/bash
+
+set -euo pipefail
+
+CONFIG=""
+QUIET=""
+POS=0
+ARGS=("$@")
+while [[ $POS -lt $# ]]; do
+	KEY=${ARGS[$POS]}
+
+	case $KEY in
+		-q)
+			QUIET="-q"
+			unset "ARGS[$POS]"
+			;;
+		-v)
+			QUIET="-v"
+			unset "ARGS[$POS]"
+			;;
+		-C)
+			CONFIG="-C ${ARGS[$((POS + 1))]}"
+			unset "ARGS[$POS]"
+			unset "ARGS[$((POS + 1))]"
+			;;
+	esac
+	POS=$(( POS + 1 ))
+done
+
+set -- "${ARGS[@]}"
+
+ACTION=$1
+unset "ARGS[$1]"
+set -- "${ARGS[@]}"
+if [ -z "$ACTION" ]; then
+	ACTION=$( (echo -e "; abort\nin\nout\nundo\ntoggle\nswitch\nquickinvoice\nreport\nedit")  | rofi -dmenu -only-match -p "Select timelog action:")
+fi
+
+case $ACTION in
+	in | out | switch | quickinvoice | report)
+		ACCOUNT=$( (timelog $QUIET $CONFIG accounts "$@")  | rofi -dmenu -p "Select account:")
+		;;
+	undo | toggle | edit)
+		timelog $QUIET $CONFIG $ACTION "$@"
+		exit 0
+		;;
+	"; abort")
+		exit 0
+		;;
+	*)
+		echo "Unknown action"
+		exit 1
+		;;
+esac
+
+case $ACTION in
+	in | out | switch)
+		TASK=$( (timelog $QUIET $CONFIG tasks "$ACCOUNT" "$@")  | rofi -dmenu -p "Select task:")
+		timelog $QUIET $CONFIG $ACTION "$ACCOUNT" "$TASK" "$@"
+		;;
+	*)
+		timelog $QUIET $CONFIG $ACTION "$ACCOUNT" "$@"
+		;;
+esac

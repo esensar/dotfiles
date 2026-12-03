@@ -18,6 +18,16 @@ function M.get_vimwiki_subdir(vimwiki_index, directory)
 	return vimwiki.path .. directory .. "/"
 end
 
+-- TODO: Add support for depth and nested directories
+-- add_dirs = true in scan_dir
+-- track dirs by uisng on_insert callback
+-- (which takes type as second arg, which will be "directory")
+-- Nest table using that data
+-- Take depth as an optional arg, default to 1 (existing behavior)
+-- recursively process nested tables, adding an additional # to the title, representing depth
+-- challenge is that we only have names, so we need to track directories only based on name
+-- recursive function should first process files and then at the end run nested directories,
+-- to ensure that files go on top and then the nested subdirs go under it
 function M.get_directory_index(vimwiki_index, directory)
 	local dir = M.get_vimwiki_subdir(vimwiki_index, directory)
 	local path = Path:new(dir):expand()
